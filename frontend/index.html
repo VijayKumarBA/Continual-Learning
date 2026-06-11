@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>NeuralDecide — Continual Learning AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav class="nav">
+  <div class="nav-logo">
+    <span class="logo-dot"></span>
+    <span class="logo-text">NeuralDecide</span>
+    <span class="logo-tag">EWC v2.1</span>
+  </div>
+  <div class="nav-links">
+    <a href="index.html" class="nav-link active">Predict</a>
+    <a href="dashboard.html" class="nav-link">Dashboard</a>
+  </div>
+  <div id="statusDot" class="status-indicator" title="Checking...">
+    <span class="dot"></span><span class="status-text">Connecting</span>
+  </div>
+</nav>
+
+<!-- ── HERO ── -->
+<header class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Elastic Weight Consolidation · Memory Replay · Continual Learning</p>
+    <h1 class="hero-title">AI that learns<br><em>without forgetting</em></h1>
+    <p class="hero-sub">Enter your profile and get personalized recommendations powered by a neural network trained with EWC — catastrophic forgetting under control.</p>
+  </div>
+  <div class="hero-metrics" id="heroMetrics">
+    <div class="metric-pill"><span class="metric-val" id="mAcc">–</span><span class="metric-label">Avg Accuracy</span></div>
+    <div class="metric-pill"><span class="metric-val" id="mForget">–</span><span class="metric-label">Forgetting Rate</span></div>
+    <div class="metric-pill"><span class="metric-val" id="mPreds">–</span><span class="metric-label">Total Predictions</span></div>
+  </div>
+</header>
+
+<!-- ── MAIN ── -->
+<main class="main-grid">
+
+  <!-- ── LEFT: Form ── -->
+  <section class="form-section card">
+    <div class="section-label">01 / CONFIGURE</div>
+    <h2 class="section-title">Your Profile</h2>
+
+    <!-- Task Selector -->
+    <div class="form-group">
+      <label class="form-label">Decision Domain</label>
+      <div class="task-grid">
+        <button class="task-btn active" data-task="1">
+          <span class="task-icon">🎬</span>
+          <span class="task-name">Movies</span>
+          <span class="task-sub">Task 1</span>
+        </button>
+        <button class="task-btn" data-task="2">
+          <span class="task-icon">🍽️</span>
+          <span class="task-name">Food</span>
+          <span class="task-sub">Task 2</span>
+        </button>
+        <button class="task-btn" data-task="3">
+          <span class="task-icon">📚</span>
+          <span class="task-name">Courses</span>
+          <span class="task-sub">Task 3</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="form-divider">Core Attributes</div>
+
+    <div class="slider-group">
+      <div class="slider-row">
+        <label>Age <span id="lbl_age" class="slider-val">25</span></label>
+        <input type="range" id="age" min="16" max="75" value="25" class="slider"/>
+      </div>
+      <div class="slider-row">
+        <label>Income Level <span id="lbl_income" class="slider-val">50</span></label>
+        <input type="range" id="income" min="0" max="100" value="50" class="slider"/>
+      </div>
+      <div class="slider-row">
+        <label>Time Available (hrs) <span id="lbl_time" class="slider-val">2</span></label>
+        <input type="range" id="time" min="0" max="8" value="2" step="0.5" class="slider"/>
+      </div>
+      <div class="slider-row">
+        <label>Budget <span id="lbl_budget" class="slider-val">50</span></label>
+        <input type="range" id="budget" min="0" max="100" value="50" class="slider"/>
+      </div>
+    </div>
+
+    <div class="form-divider">Personality Scores</div>
+
+    <div class="slider-group">
+      <div class="slider-row">
+        <label>Social Score <span id="lbl_social" class="slider-val">50</span></label>
+        <input type="range" id="social" min="0" max="100" value="50" class="slider"/>
+      </div>
+      <div class="slider-row">
+        <label>Adventure Score <span id="lbl_adventure" class="slider-val">50</span></label>
+        <input type="range" id="adventure" min="0" max="100" value="50" class="slider"/>
+      </div>
+      <div class="slider-row">
+        <label>Health Consciousness <span id="lbl_health" class="slider-val">50</span></label>
+        <input type="range" id="health" min="0" max="100" value="50" class="slider"/>
+      </div>
+      <div class="slider-row">
+        <label>Tech Affinity <span id="lbl_tech" class="slider-val">50</span></label>
+        <input type="range" id="tech" min="0" max="100" value="50" class="slider"/>
+      </div>
+      <div class="slider-row">
+        <label>Engagement Rate <span id="lbl_engagement" class="slider-val">50</span></label>
+        <input type="range" id="engagement" min="0" max="100" value="50" class="slider"/>
+      </div>
+      <div class="slider-row">
+        <label>Loyalty Score <span id="lbl_loyalty" class="slider-val">50</span></label>
+        <input type="range" id="loyalty" min="0" max="100" value="50" class="slider"/>
+      </div>
+    </div>
+
+    <div class="form-divider">Context</div>
+
+    <div class="toggle-group">
+      <label class="toggle-item">
+        <input type="checkbox" id="weekend" class="toggle-input"/>
+        <span class="toggle-track"><span class="toggle-thumb"></span></span>
+        <span>Weekend</span>
+      </label>
+      <label class="toggle-item">
+        <input type="checkbox" id="evening" class="toggle-input"/>
+        <span class="toggle-track"><span class="toggle-thumb"></span></span>
+        <span>Evening</span>
+      </label>
+      <label class="toggle-item">
+        <input type="checkbox" id="urban" class="toggle-input"/>
+        <span class="toggle-track"><span class="toggle-thumb"></span></span>
+        <span>Urban Location</span>
+      </label>
+      <label class="toggle-item">
+        <input type="checkbox" id="mobile" class="toggle-input"/>
+        <span class="toggle-track"><span class="toggle-thumb"></span></span>
+        <span>Mobile Device</span>
+      </label>
+    </div>
+
+    <button id="predictBtn" class="predict-btn">
+      <span class="btn-icon">⚡</span>
+      <span class="btn-text">Get Recommendation</span>
+      <span class="btn-arrow">→</span>
+    </button>
+  </section>
+
+  <!-- ── RIGHT: Result ── -->
+  <section class="result-section">
+
+    <!-- Empty State -->
+    <div class="empty-state card" id="emptyState">
+      <div class="empty-icon">🧠</div>
+      <h3>Ready to Predict</h3>
+      <p>Configure your profile on the left and click <strong>Get Recommendation</strong> to see the AI in action.</p>
+      <div class="empty-tags">
+        <span>Neural Network</span>
+        <span>EWC Regularization</span>
+        <span>Memory Replay</span>
+      </div>
+    </div>
+
+    <!-- Result Card -->
+    <div class="result-card card hidden" id="resultCard">
+      <div class="result-header">
+        <div class="result-task-badge" id="resTask">Task 1 · Movies</div>
+        <div class="result-mode" id="resMode">Model</div>
+      </div>
+
+      <div class="top-rec">
+        <div class="top-rec-icon" id="resIcon">🎬</div>
+        <div class="top-rec-text">
+          <div class="rec-label">Top Recommendation</div>
+          <div class="rec-name" id="resName">Action</div>
+          <div class="rec-desc" id="resDesc">High-energy films with thrilling sequences.</div>
+        </div>
+        <div class="confidence-ring">
+          <svg viewBox="0 0 80 80" class="ring-svg">
+            <circle cx="40" cy="40" r="34" class="ring-bg"/>
+            <circle cx="40" cy="40" r="34" class="ring-fill" id="ringFill"/>
+          </svg>
+          <div class="confidence-pct" id="resPct">–%</div>
+        </div>
+      </div>
+
+      <div class="all-probs" id="allProbs"></div>
+
+      <!-- Feedback -->
+      <div class="feedback-section">
+        <div class="feedback-label">Was this recommendation helpful?</div>
+        <div class="star-row" id="starRow">
+          <span class="star" data-v="1">★</span>
+          <span class="star" data-v="2">★</span>
+          <span class="star" data-v="3">★</span>
+          <span class="star" data-v="4">★</span>
+          <span class="star" data-v="5">★</span>
+        </div>
+        <div class="actual-choice-row" id="actualChoiceRow" style="display:none">
+          <label>What did you actually choose?</label>
+          <div class="choice-btns" id="choiceBtns"></div>
+        </div>
+        <button class="submit-feedback-btn hidden" id="submitFeedbackBtn">Submit Feedback</button>
+        <div class="feedback-msg hidden" id="feedbackMsg"></div>
+      </div>
+
+      <div class="session-info">
+        Session <code id="resSession">–</code> · <span id="resTime">–</span>
+      </div>
+    </div>
+
+    <!-- EWC Explainer -->
+    <div class="explainer-card card" id="explainerCard">
+      <div class="section-label">02 / HOW IT WORKS</div>
+      <h3>Why EWC Matters</h3>
+      <div class="explainer-steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <strong>Train on Task 1</strong> — model learns movie preferences
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <strong>Fisher Info computed</strong> — identifies critical weights
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <strong>Train on Task 2</strong> — EWC penalty protects Task 1 knowledge
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <div class="step-body">
+            <strong>Memory Replay</strong> — rehearses old examples during new training
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">5</div>
+          <div class="step-body">
+            <strong>Result</strong> — AI remembers all tasks without forgetting
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+</main>
+
+<footer class="footer">
+  <p>NeuralDecide · Built with PyTorch + EWC + Memory Replay · <a href="dashboard.html">View Dashboard →</a></p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+[
+  {
+    "mode": "model",
+    "task": "Movie Recommendation",
+    "task_id": "1",
+    "top_recommendation": "Action",
+    "confidence": 94.4,
+    "all_probabilities": [
+      {
+        "class": "Action",
+        "probability": 94.4,
+        "emoji": "\ud83c\udfac",
+        "description": "High-energy films with thrilling sequences and intense action."
+      },
+      {
+        "class": "Comedy",
+        "probability": 5.0,
+        "emoji": "\ud83d\ude02",
+        "description": "Light-hearted films to relax and enjoy a good laugh."
+      },
+      {
+        "class": "Drama",
+        "probability": 0.6,
+        "emoji": "\ud83c\udfad",
+        "description": "Emotionally compelling stories with deep character development."
+      }
+    ],
+    "session_id": "50361759",
+    "timestamp": "2026-06-11T07:05:25.621478",
+    "profile": {
+      "age": 22,
+      "income_level": 26,
+      "time_available": 2.5,
+      "social_score": 20,
+      "adventure_score": 20,
+      "health_score": 39,
+      "tech_affinity": 68,
+      "budget": 50,
+      "past_ratings_avg": 3.5,
+      "session_length": 30,
+      "device_type": 0,
+      "location_urban": 0,
+      "weekend": 1,
+      "evening": 0,
+      "prev_category_0": 50,
+      "prev_category_1": 50,
+      "prev_category_2": 50,
+      "engagement_rate": 29,
+      "feedback_positivity": 60,
+      "loyalty_score": 32
+    }
+  }
+]

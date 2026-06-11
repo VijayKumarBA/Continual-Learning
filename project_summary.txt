@@ -1,0 +1,126 @@
+Got it — you don’t just need summaries, you need a clear explanation flow to present to your guide, starting from most relevant to your project (continual learning with forgetting control) → then moving outward.
+
+Here’s the chronological + logical order (priority-based, not by year) with simple explanation notes you can speak 👇
+
+🧠 1. MOST IMPORTANT (Start Here)
+📌 A Continual Learning Survey: Defying Forgetting in Classification Tasks
+Why first?
+
+👉 This is your foundation paper
+👉 Defines your entire project problem
+
+What to say:
+Continual learning allows models to learn tasks sequentially without retraining
+Main issue: catastrophic forgetting
+Introduces:
+Regularization methods (EWC)
+Replay methods
+Parameter isolation
+Key line for explanation:
+
+“This paper defines the problem my project is solving — preventing catastrophic forgetting in sequential learning.”
+
+🧠 2. CORE METHOD (Your Technical Base)
+📌 Text-to-Image Diffusion Model Suppressing Catastrophic Forgetting via Elastic Weight Consolidation
+Why second?
+
+👉 Shows actual forgetting control implementation
+
+What to say:
+Uses Elastic Weight Consolidation (EWC)
+Protects important weights using Fisher Information
+Applies CL to modern AI (diffusion models)
+Key idea:
+Model remembers old tasks by penalizing important weight changes
+Your project connection:
+
+“I will use similar forgetting-control mechanisms like EWC in my system.”
+
+🧠 3. SYSTEM LEVEL (REAL-WORLD NEED)
+📌 StreamAI: Dealing with Challenges of Continual Learning Systems for Serving AI in Production
+Why third?
+
+👉 Moves from theory → real-world deployment
+
+What to say:
+CL systems face:
+Data streams
+Concept drift
+Model degradation
+Needs:
+Monitoring
+Updating without retraining
+Key idea:
+
+Continual learning must work in production systems, not just theory
+
+Your project connection:
+
+“My system is designed considering real-time learning constraints.”
+
+🧠 4. EDGE AI CONTEXT (APPLICATION AREA)
+📌 A Review of Continual Learning in Edge AI
+Why fourth?
+
+👉 Shows where your project can be applied
+
+What to say:
+Edge devices:
+Limited memory
+No retraining possible
+CL is necessary because:
+Data is continuously changing
+Key idea:
+
+CL enables on-device adaptation without cloud retraining
+
+Your project connection:
+
+“My approach can be applied in resource-constrained environments.”
+
+🧠 5. ADVANCED CONCEPT (BIO-INSPIRED)
+📌 Continual Learning With Neuromorphic Computing: Foundations, Methods and Emerging Applications
+Why fifth?
+
+👉 Adds depth and innovation angle
+
+What to say:
+Inspired by human brain learning
+Uses:
+Spiking neural networks
+Synaptic plasticity
+Naturally avoids forgetting
+Key idea:
+
+Biological systems do not forget easily, so we mimic them
+
+Your project connection:
+
+“This provides inspiration for more efficient forgetting control mechanisms.”
+
+🧠 6. (Optional Mention / Reinforcement)
+📌 Duplicate:
+
+StreamAI (already covered)
+
+👉 You can skip repeating — just mention once.
+
+🎯 FINAL FLOW YOU SHOULD SPEAK (VERY IMPORTANT)
+
+Use this simple narrative when explaining to your guide:
+
+🗣️ Explanation Flow:
+
+“I started with a foundational survey that defines continual learning and the problem of catastrophic forgetting.”
+
+“Then I studied methods like Elastic Weight Consolidation, which prevent forgetting by protecting important parameters.”
+
+“Next, I explored how these methods are applied in real systems using StreamAI, which highlights production challenges.”
+
+“I also looked at edge AI scenarios where continual learning is necessary due to limited resources.”
+
+“Finally, I studied neuromorphic approaches inspired by the brain, which offer advanced solutions to forgetting.”
+
+🧾 ONE-LINE PROJECT SUMMARY (Tell your guide)
+
+“My project focuses on designing a continual learning system that minimizes catastrophic forgetting using weight-importance-based methods like EWC, with potential applications in real-time and edge environments.”

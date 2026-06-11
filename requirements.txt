@@ -1,0 +1,14 @@
+# ── NeuralDecide — Requirements ─────────────────────────────────────────────
+# Install with: pip install -r requirements.txt
+
+# ── Web Framework ──────────────────────────────────────────────────────────────
+flask==3.0.0
+flask-cors==4.0.0
+
+# ── ML / Model Loading ─────────────────────────────────────────────────────────
+torch==2.2.0          # CPU-only is fine for inference on laptop
+numpy==1.26.4
+scikit-learn==1.4.0
+
+# ── Utilities ──────────────────────────────────────────────────────────────────
+python-dotenv==1.0.0

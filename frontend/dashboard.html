@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Dashboard — NeuralDecide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-logo">
+    <span class="logo-dot"></span>
+    <span class="logo-text">NeuralDecide</span>
+    <span class="logo-tag">EWC v2.1</span>
+  </div>
+  <div class="nav-links">
+    <a href="index.html" class="nav-link">Predict</a>
+    <a href="dashboard.html" class="nav-link active">Dashboard</a>
+  </div>
+  <div id="statusDot" class="status-indicator">
+    <span class="dot"></span><span class="status-text">Connecting</span>
+  </div>
+</nav>
+
+<div class="dash-hero">
+  <h1>Performance Dashboard</h1>
+  <p>Live metrics from the EWC-trained continual learning model</p>
+</div>
+
+<div class="dash-grid">
+
+  <!-- ── KPI row ── -->
+  <div class="kpi-row">
+    <div class="kpi-card card">
+      <div class="kpi-icon">🎯</div>
+      <div class="kpi-val" id="kpiAcc">–</div>
+      <div class="kpi-label">EWC Avg Accuracy</div>
+      <div class="kpi-delta positive" id="kpiAccDelta">↑ vs No-EWC</div>
+    </div>
+    <div class="kpi-card card">
+      <div class="kpi-icon">🧠</div>
+      <div class="kpi-val" id="kpiForget">–</div>
+      <div class="kpi-label">EWC Forgetting Rate</div>
+      <div class="kpi-delta positive" id="kpiForgetDelta">↓ vs No-EWC</div>
+    </div>
+    <div class="kpi-card card">
+      <div class="kpi-icon">📊</div>
+      <div class="kpi-val" id="kpiPreds">–</div>
+      <div class="kpi-label">Total Predictions</div>
+      <div class="kpi-delta neutral">Live count</div>
+    </div>
+    <div class="kpi-card card">
+      <div class="kpi-icon">⭐</div>
+      <div class="kpi-val" id="kpiRating">–</div>
+      <div class="kpi-label">Avg User Rating</div>
+      <div class="kpi-delta" id="kpiFeedback">/ 5.0</div>
+    </div>
+  </div>
+
+  <!-- ── EWC vs No-EWC Comparison ── -->
+  <div class="card comparison-card">
+    <div class="section-label">MODEL COMPARISON</div>
+    <h3>EWC vs Standard Fine-tuning</h3>
+    <div class="compare-bars" id="compareBars">
+      <div class="loading-spinner">Loading metrics...</div>
+    </div>
+  </div>
+
+  <!-- ── Task Accuracy Chart ── -->
+  <div class="card chart-card">
+    <div class="section-label">ACCURACY MATRIX</div>
+    <h3>Per-Task Accuracy After Final Training</h3>
+    <canvas id="accChart" class="dash-canvas"></canvas>
+  </div>
+
+  <!-- ── Forgetting Chart ── -->
+  <div class="card chart-card">
+    <div class="section-label">FORGETTING ANALYSIS</div>
+    <h3>Catastrophic Forgetting Control</h3>
+    <canvas id="forgetChart" class="dash-canvas"></canvas>
+  </div>
+
+  <!-- ── Prediction History ── -->
+  <div class="card history-card">
+    <div class="section-label">PREDICTION HISTORY</div>
+    <div class="history-header">
+      <h3>Recent Predictions</h3>
+      <div class="history-filters">
+        <button class="filter-btn active" data-task="all">All</button>
+        <button class="filter-btn" data-task="1">🎬 Movies</button>
+        <button class="filter-btn" data-task="2">🍽️ Food</button>
+        <button class="filter-btn" data-task="3">📚 Courses</button>
+      </div>
+    </div>
+    <div class="history-table-wrapper">
+      <table class="history-table">
+        <thead>
+          <tr>
+            <th>Time</th>
+            <th>Task</th>
+            <th>Recommendation</th>
+            <th>Confidence</th>
+          </tr>
+        </thead>
+        <tbody id="historyBody">
+          <tr><td colspan="4" class="no-data">No predictions yet. <a href="index.html">Make your first →</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ── Architecture ── -->
+  <div class="card arch-card">
+    <div class="section-label">ARCHITECTURE</div>
+    <h3>System Architecture</h3>
+    <div class="arch-diagram">
+      <div class="arch-row">
+        <div class="arch-box input">Input<br><small>20 features</small></div>
+        <div class="arch-arrow">→</div>
+        <div class="arch-box layer">FC 128<br><small>BN + ReLU</small></div>
+        <div class="arch-arrow">→</div>
+        <div class="arch-box layer">FC 256<br><small>BN + ReLU</small></div>
+        <div class="arch-arrow">→</div>
+        <div class="arch-box layer">FC 128<br><small>BN + ReLU</small></div>
+        <div class="arch-arrow">→</div>
+        <div class="arch-box layer">FC 64<br><small>BN + ReLU</small></div>
+        <div class="arch-arrow">→</div>
+        <div class="arch-box output">Output<br><small>3 classes</small></div>
+      </div>
+      <div class="arch-legend">
+        <div class="legend-item"><div class="legend-dot ewc-dot"></div><span>EWC Constraint (Fisher penalty on critical weights)</span></div>
+        <div class="legend-item"><div class="legend-dot replay-dot"></div><span>Memory Replay (200 samples/task rehearsal)</span></div>
+      </div>
+    </div>
+    <div class="ewc-formula">
+      <div class="formula-label">EWC Loss Function</div>
+      <code>L_total = L_task + λ/2 · Σᵢ Fᵢ · (θᵢ − θ*ᵢ)²</code>
+      <div class="formula-sub">Where Fᵢ = Fisher Information · θ*ᵢ = optimal params from prev task</div>
+    </div>
+  </div>
+
+</div>
+
+<footer class="footer">
+  <p>NeuralDecide · EWC Continual Learning System · <a href="index.html">← Back to Predictions</a></p>
+</footer>
+
+<script src="dashboard.js"></script>
+</body>
+</html>
